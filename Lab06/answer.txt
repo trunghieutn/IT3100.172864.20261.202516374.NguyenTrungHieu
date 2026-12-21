@@ -1,0 +1,74 @@
+# Lab 06 – GUI Programming with Swing
+
+## Section 1.3 – Compare Swing and AWT elements
+
+### 1. Compare the top-level containers in Swing and AWT.
+
+AWT uses Frame as its top-level container, while Swing uses JFrame.
+
+Frame belongs to the AWT library, whereas JFrame belongs to the Swing library and extends AWT's Frame class.
+
+Swing also provides other top-level containers such as JDialog and JApplet.
+
+Unlike AWT components, most Swing components are lightweight. Therefore, Swing components should be added to the content pane of a top-level container rather than directly to the JFrame itself.
+
+### 2. Compare the class names of components in AWT and their corresponding classes in Swing.
+
+Most Swing component names begin with the letter "J", while their AWT counterparts do not.
+
+Examples:
+
+| AWT | Swing |
+|---|---|
+| Frame | JFrame |
+| Label | JLabel |
+| Button | JButton |
+| TextField | JTextField |
+| Panel | JPanel |
+| TextArea | JTextArea |
+| Checkbox | JCheckBox |
+| Menu | JMenu |
+| MenuItem | JMenuItem |
+
+Swing provides a richer set of components and more flexible features than AWT.
+
+### 3. Compare the event-handling of Swing and AWT applications. Make comparisons of their appearances.
+
+AWT and Swing use a similar event-handling mechanism based on the delegation event model.
+
+Both libraries use event listeners, such as ActionListener, to handle user interactions.
+
+For example, both AWTAccumulator and SwingAccumulator use an ActionListener to handle the Enter key event from the input text field.
+
+The main difference is the component classes used:
+
+- AWT uses components such as TextField and Button.
+- Swing uses components such as JTextField and JButton.
+
+Their appearances may also differ. AWT components are heavyweight and use native operating system GUI components, so their appearance can depend on the operating system.
+
+Swing components are mostly lightweight and written in Java. They provide a more consistent appearance across platforms and support different Look and Feel options.
+
+## Section 2 – Organizing Swing components with Layout Managers
+
+### NumberGrid
+
+Implemented NumberGrid using JFrame, JTextField, JPanel and GridLayout.
+
+The application allows users to enter digits using buttons from 0 to 9.
+
+- Digit buttons append digits to the display.
+- DEL removes the last digit.
+- C clears the entire display.
+
+## Section 3 – Create a graphical user interface for AIMS with Swing
+
+Implemented the Store Manager application with the following features:
+
+- View the media items in the store.
+- Add Book, CompactDisc and DigitalVideoDisc.
+- Navigate between the View Store screen and the Add Media screens.
+- Display a Play button for media implementing the Playable interface.
+- Handle Play button events using a dialog window.
+
+Updated the AIMS Use Case Diagram and Class Diagram to include the Store Manager GUI functionality.

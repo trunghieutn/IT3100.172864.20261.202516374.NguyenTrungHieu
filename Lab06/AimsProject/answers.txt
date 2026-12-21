@@ -1,0 +1,42 @@
+Q6: 
+GarbageCreator uses String concatenation (+) inside a loop.
+Since String is immutable, each concatenation creates a new String object,
+resulting in many temporary objects and increased memory usage.
+
+NoGarbage uses StringBuffer, which modifies its internal buffer instead
+of creating a new String object for every concatenation.
+Therefore, it is significantly faster and more memory-efficient.
+
+Section 16 – Polymorphism with toString()
+
+1. What are the advantages of Polymorphism?
+
+Polymorphism allows objects of different classes to be treated as objects of the same parent class or interface. It makes code more flexible, reusable, and easier to maintain. It also allows programmers to add new classes without changing much existing code.
+
+2. How is Inheritance useful to achieve Polymorphism in Java?
+
+Inheritance allows a subclass to inherit methods from its superclass and override them with its own implementation. When a superclass reference points to a subclass object, Java executes the overridden method of the actual object at runtime. This is how inheritance supports runtime polymorphism.
+
+3. What are the differences between Polymorphism and Inheritance in Java?
+
+Inheritance is an OOP mechanism that allows a class to acquire properties and methods from another class. Polymorphism is the ability of different objects to respond to the same method call in different ways. Inheritance establishes the relationship between classes, while polymorphism allows different implementations to be used through a common interface or superclass.
+
+
+
+Section 17 – Sort Media in the Cart
+
+1. What class should implement the Comparable interface?
+
+The Media class should implement the Comparable interface because all media types inherit from Media. This allows objects of different media subclasses to be compared using a common comparison rule.
+
+2. How should the compareTo() method be implemented to reflect the ordering that we want?
+
+The compareTo() method should compare the titles alphabetically first. If two media items have the same title, it should compare their costs in decreasing order.
+
+3. Can we have two ordering rules of the item if we use the Comparable interface approach?
+
+No. The Comparable interface defines a natural ordering through a single compareTo() method. If we need multiple ordering rules, we should use the Comparator interface instead.
+
+4. Suppose the DVDs have a different ordering rule from the other media types. How would you modify your code to allow this?
+
+We can create a separate Comparator for DVDs. This comparator should compare DVDs by title alphabetically, then by decreasing length, and finally by cost. We can use this Comparator when sorting DVDs while using other Comparators for other media types.
