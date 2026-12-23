@@ -1,7 +1,7 @@
 package hust.soict.computerengineering.aims.media;
 
 import java.util.ArrayList;
-
+import hust.soict.computerengineering.aims.exception.PlayerException;
 public class CompactDisc extends Disc implements Playable {
     private String artist;
     private ArrayList<Track> tracks = new ArrayList<Track>();
@@ -41,16 +41,22 @@ public class CompactDisc extends Disc implements Playable {
         return totalLength;
     }
     
-    @Override
-    public void play() {
-        System.out.println("Playing CD: " + getTitle());
-        System.out.println("Artist: " + artist);
+	
+	@Override
+	public void play() throws PlayerException {
+	
+	    if (tracks.isEmpty()) {
+	        throw new PlayerException("ERROR: CD has no tracks!");
+	    }
+	
+	    System.out.println("Playing CD: " + getTitle());
+	    System.out.println("Artist: " + artist);
+	
+	    for (Track track : tracks) {
+	        track.play();
+	    }
+	}
 
-        for (Track track : tracks) {
-            track.play();
-        }
-    }
-    
     @Override
     public String toString() {
         return "CD - " + getTitle()

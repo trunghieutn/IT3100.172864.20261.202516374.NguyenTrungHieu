@@ -1,0 +1,41 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="hust.soict.computerengineering.aims.screen.customer.controller.CartController">
+
+    <top>
+        <HBox spacing="15">
+            <Label text="YOUR CART"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Button text="View Store" onAction="#btnViewStorePressed"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tblCart">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colTitle" text="Title" prefWidth="250"/>
+                <TableColumn fx:id="colCategory" text="Category" prefWidth="150"/>
+                <TableColumn fx:id="colCost" text="Cost" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <VBox spacing="10">
+            <Label fx:id="lblTotal" text="Total: 0.0"/>
+            <HBox spacing="10">
+                <Button text="Play" fx:id="btnPlay" onAction="#btnPlayPressed"/>
+                <Button text="Remove" fx:id="btnRemove" onAction="#btnRemovePressed"/>
+                <Button text="Place Order" onAction="#btnPlaceOrderPressed"/>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>

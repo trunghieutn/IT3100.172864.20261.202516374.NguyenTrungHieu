@@ -1,0 +1,32 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/8"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="hust.soict.computerengineering.aims.screen.customer.controller.ItemController"
+            prefWidth="220" prefHeight="130">
+
+    <VBox spacing="8" AnchorPane.topAnchor="8"
+          AnchorPane.leftAnchor="8"
+          AnchorPane.rightAnchor="8">
+
+        <Label fx:id="lblTitle" text="Media title"
+               style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+        <Label fx:id="lblCost" text="Cost"/>
+
+        <HBox spacing="8">
+            <Button fx:id="btnAddToCart"
+                    text="Add to Cart"
+                    onAction="#btnAddToCartClicked"/>
+
+            <Button fx:id="btnPlay"
+                    text="Play"
+                    onAction="#btnPlayClicked"/>
+        </HBox>
+
+    </VBox>
+</AnchorPane>

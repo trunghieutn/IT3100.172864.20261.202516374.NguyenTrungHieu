@@ -12,7 +12,7 @@ import hust.soict.computerengineering.aims.media.DigitalVideoDisc;
 import hust.soict.computerengineering.aims.media.Media;
 import hust.soict.computerengineering.aims.media.Playable;
 import hust.soict.computerengineering.aims.media.Track;
-
+import hust.soict.computerengineering.aims.exception.PlayerException;
 public class Aims {
 
     private static Scanner scanner = new Scanner(System.in);
@@ -234,14 +234,20 @@ public class Aims {
         playMedia(media);
     }
 
-    public static void playMedia(Media media) {
 
-        if (media instanceof Playable) {
-            ((Playable) media).play();
-        } else {
-            System.out.println("This media cannot be played.");
-        }
-    }
+	public static void playMedia(Media media) {
+	
+	    if (media instanceof Playable) {
+	        try {
+	            ((Playable) media).play();
+	        } catch (PlayerException e) {
+	            System.out.println(e.getMessage());
+	        }
+	    } else {
+	        System.out.println("This media cannot be played.");
+	    }
+	}
+
 
     // ================= UPDATE STORE =================
 

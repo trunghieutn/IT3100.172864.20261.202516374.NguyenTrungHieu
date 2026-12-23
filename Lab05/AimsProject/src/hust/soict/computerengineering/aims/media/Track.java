@@ -1,6 +1,6 @@
 
 package hust.soict.computerengineering.aims.media;
-
+import hust.soict.computerengineering.aims.exception.PlayerException;
 import java.util.Objects;
 
 public class Track implements Playable {
@@ -20,11 +20,20 @@ public class Track implements Playable {
         return length;
     }
 
-    @Override
-    public void play() {
-        System.out.println("Playing track: " + title);
-        System.out.println("Track length: " + length);
-    }
+
+	@Override
+	public void play() throws PlayerException {
+	
+	    if (length <= 0) {
+	        throw new PlayerException(
+	                "ERROR: Track length must be greater than 0!"
+	        );
+	    }
+	
+	    System.out.println("Playing track: " + title);
+	    System.out.println("Track length: " + length);
+	}
+
 
     @Override
     public boolean equals(Object obj) {

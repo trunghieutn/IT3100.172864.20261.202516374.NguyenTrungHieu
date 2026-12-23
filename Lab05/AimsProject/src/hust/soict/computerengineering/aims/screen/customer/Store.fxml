@@ -1,0 +1,27 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="hust.soict.computerengineering.aims.screen.customer.controller.ViewStoreController"
+      spacing="10">
+
+    <HBox spacing="15">
+        <Label text="AIMS STORE"
+               style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <Button text="View Cart"
+                onAction="#btnViewCartPressed"/>
+    </HBox>
+
+    <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+        <content>
+            <GridPane fx:id="gridPane"
+                      hgap="15" vgap="15"/>
+        </content>
+    </ScrollPane>
+
+</VBox>
