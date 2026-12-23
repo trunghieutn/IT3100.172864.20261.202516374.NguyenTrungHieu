@@ -113,11 +113,17 @@ public class Cart {
         return itemsOrdered;
     }
 
-    public void playMedia(Media media) {
-        if (media instanceof Playable) {
-            ((Playable) media).play();
-        } else {
-            System.out.println("This media cannot be played.");
-        }
-    }
+	
+	public void playMedia(Media media) {
+	    if (media instanceof Playable) {
+	        try {
+	            ((Playable) media).play();
+	        } catch (hust.soict.computerengineering.aims.exception.PlayerException e) {
+	            System.out.println(e.getMessage());
+	        }
+	    } else {
+	        System.out.println("This media cannot be played.");
+	    }
+	}
+
 }

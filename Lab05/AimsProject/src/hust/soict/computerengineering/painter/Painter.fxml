@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Button?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="hust.soict.computerengineering.painter.controller.PainterController">
+
+    <left>
+        <VBox spacing="8" BorderPane.alignment="CENTER">
+            <padding>
+                <Insets top="8" right="8" bottom="8" left="8"/>
+            </padding>
+            <Button text="Clear"
+                    maxWidth="Infinity"
+                    onAction="#clearButtonPressed"/>
+        </VBox>
+    </left>
+
+    <center>
+        <Pane fx:id="drawingAreaPane"
+              onMouseDragged="#drawingAreaMouseDragged"
+              style="-fx-background-color: white;"/>
+    </center>
+
+</BorderPane>
